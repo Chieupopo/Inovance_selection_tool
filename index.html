@@ -792,7 +792,7 @@ function openWiz(o){W=Object.assign({i:0,ctx:{}},o);document.querySelector('#scr
 function closeWiz(){W=null;$('scrim').classList.remove('on')}
 function cancelWiz(){const f=W&&W.onCancel;closeWiz();if(f)f();else if(cfgEmpty())showSplash()}
 const plcReady=()=>!!(S&&plcBy(S.plc));
-const cfgEmpty=()=>!(S&&(S.axes.length||S.mods.length||S.rtus.length||S.cards.length||S.hmi));
+const cfgEmpty=()=>!(S&&(plcBy(S.plc)||S.axes.length||S.mods.length||S.rtus.length||S.cards.length||S.hmi));
 function renderWiz(){
  const st=W.steps[W.i];$('mTitle').textContent=W.title;
  $('mSteps').hidden=W.steps.length<2;
@@ -850,9 +850,10 @@ function openSaveProj(){const P=wsProjAll();
   $('pname').oninput=e=>{c.name=e.target.value;nt();refreshNext()};nt();setTimeout(()=>$('pname').focus(),50)},valid:c=>!!c.name.trim(),hint:c=>c.name.trim()?'':'Nhập tên dự án'}],
   done:c=>{const name=c.name.trim(),id=wsCur()||wsId();wsSetCur(id);const rec=wsRec(name,id);for(let k=P.length-1;k>=0;k--)if(P[k].name===name&&P[k].id!==id)P.splice(k,1);const i=P.findIndex(x=>x.id===id);if(i>=0)P[i]=rec;else P.unshift(rec);
    if(!saveProj(P)){$('pnote').innerHTML='<b style="color:var(--err)">Trình duyệt không cho lưu (bộ nhớ bị chặn).</b>';return false}S.pname=name;flash('Đã lưu dự án "'+name+'" vào mục mẫu.')}})}
-function openClearProj(){openWiz({title:'Xoá dự án',danger:true,ctx:{},finish:'Xoá và bắt đầu lại',steps:[{name:'',render(b){
-  b.innerHTML=`<p>Toàn bộ cấu hình đang mở sẽ bị xoá: ${esc(projSum(S))}.</p><p class="note">Các dự án trong danh sách "Chuyển dự án" vẫn được giữ. Nếu chưa lưu, hãy bấm Huỷ rồi "Lưu dự án" trước.</p>`}}],
-  done:()=>{wsBlank();setTimeout(()=>{upd();closeWiz();showSplash()},0)}})}
+function openClearProj(){const id=wsCur(),P=wsProjAll(),rec=id?P.find(x=>x.id===id):null,nm=rec?rec.name:(S.pname||'');
+ openWiz({title:LV('Xoá dự án','Delete project'),danger:true,ctx:{},finish:LV('Xoá vĩnh viễn','Delete permanently'),steps:[{name:'',render(b){
+  b.innerHTML=`<p>${LV('Dự án','Project')} ${nm?`<b translate="no">"${esc(nm)}"</b> `:''}${LV('sẽ bị xoá hẳn khỏi hệ thống:','will be removed from the system for good:')} ${esc(projSum(S))}.</p><p class="note">${rec?LV('Dự án cũng bị xoá khỏi danh sách "Chuyển dự án" và không khôi phục lại được.','It is also removed from the "Switch project" list and cannot be restored.'):LV('Dự án này chưa được lưu, xoá xong không khôi phục lại được.','This project was never saved and cannot be restored after deleting.')}</p>`}}],
+  done:()=>{if(id)saveProj(wsProjAll().filter(x=>x.id!==id));delete S.pname;wsBlank();setTimeout(()=>{upd();closeWiz();showSplash();flash(LV('Đã xoá dự án.','Project deleted.'))},0)}})}
 function flash(m){let el=$('flash');if(!el){el=document.createElement('div');el.id='flash';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-weight:600;max-width:90vw';document.body.appendChild(el)}el.textContent=m;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3000)}
 function openCatalog(){
  const groups=CAT.map(gr=>({g:gr.g,items:gr.items.filter(it=>!curNet||it.net.includes(curNet))})).filter(gr=>gr.items.length&&(!catOnly||catOnly.includes(gr.g)));
@@ -1246,8 +1247,10 @@ $('rioFull').addEventListener('change',e=>{const d=e.target.dataset,v=e.target.v
  else if(d.rmq){const [i,j]=d.rmq.split(':').map(Number);S.rtus[i].mods[j].q=Math.max(1,+v||1)}else return;upd()});
 /* ---------- thiết lập chung, tab, lưu ---------- */
 function upd(){
+ if(typeof actPendFlush==='function'&&typeof ACT_PEND!=='undefined'&&ACT_PEND)actPendFlush();
  $('supply').value=S.supply;$('ver').value=S.ver||'int';$('o485').value=S.o485;$('cam').checked=!!S.cam;
  renderResult();renderList();renderRio(check());save();
+ if(typeof wsAuto==='function')wsAuto();
 }
 $('ver').onchange=e=>{S.ver=e.target.value;upd()};
 $('supply').onchange=e=>{S.supply=e.target.value;upd()};
@@ -1255,7 +1258,7 @@ $('o485').onchange=e=>{S.o485=Math.max(0,+e.target.value||0);upd()};
 $('cam').onchange=e=>{S.cam=e.target.checked;upd()};
 $('tabs').onclick=e=>{const t=e.target.closest('[data-tab]');if(t)goTab(t.dataset.tab)};
 if($('btnAdd'))$('btnAdd').onclick=()=>{curNet=null;catOnly=null;openCatalog()};
-$('btnStart').onclick=openStart;
+$('btnStart').onclick=()=>openStart(1);
 $('btnSave').onclick=openSaveProj;$('btnClear').onclick=openClearProj;
 $('btnJson').onclick=()=>openWiz({title:'Lưu / nạp cấu hình',finish:'Nạp cấu hình',ctx:{},steps:[{name:'',render(b){
  b.innerHTML=`<p class="note">Sao chép đoạn JSON để lưu cấu hình, hoặc dán JSON đã lưu rồi bấm “Nạp cấu hình”.</p><textarea id="jt" spellcheck="false">${esc(JSON.stringify(S,null,1))}</textarea><p><button class="sm" id="jc">Sao chép JSON</button> <span class="note" id="jm"></span></p>`;
@@ -1878,9 +1881,11 @@ const AD=[
  A_('LY65-750','LY','65',750,[5,10,16,20],[250,500,800,800],[0,0,0,0],[0,0,0,0],[2550,1280,800,630],50,600,50,0,1,.02,0,0,0,{push:1}),
  A_('LY75-400','LY','75',400,[5,10,20],[250,500,800],[0,0,0],[0,0,0],[1350,670,330],50,800,50,0,1,.02,0,0,0,{push:1}),
  A_('LY75-750','LY','75',750,[5,10,20],[250,500,800],[0,0,0],[0,0,0],[2550,1280,640],50,800,50,0,1,.02,0,0,0,{push:1})];
-const ADEF=p=>Object.assign({n:'',typ:'auto',ori:'h',kg:'',tr:'',sp:'',tm:'',rep:'any',env:'std',push:'',off:'',lead:'auto',ctl:'ecat',brk:0,pos:'S',sn:'N',sq:'3',len:'3.0',q:1,pin:'',mode:'load',ser:'',mid:'',ml:'0',mst:''},p?{mode:p.mode||'load',typ:p.typ,ori:p.ori,rep:p.rep,lead:p.lead||'auto',env:p.env,ctl:p.ctl,pos:p.pos,sn:p.sn,sq:p.sq,len:p.len}:{});
+var ACT_PEND=null;
+const aUid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ADEF=p=>Object.assign({uid:aUid(),n:'',typ:'auto',ori:'h',kg:'',tr:'',sp:'',tm:'',rep:'any',env:'std',push:'',off:'',lead:'auto',ctl:'ecat',brk:0,pos:'S',sn:'N',sq:'3',len:'3.0',q:1,pin:'',mode:'load',ser:'',mid:'',ml:'0',mst:''},p?{mode:p.mode||'load',typ:p.typ,ori:p.ori,rep:p.rep,lead:p.lead||'auto',env:p.env,ctl:p.ctl,pos:p.pos,sn:p.sn,sq:p.sq,len:p.len}:{});
 const AKEY='inv-act';
-function acLoad(){try{const L=JSON.parse(localStorage.getItem(AKEY)||'[]');if(Array.isArray(L))return L.map(x=>Object.assign(ADEF(),x))}catch(e){}return []}
+function acLoad(){try{const L=JSON.parse(localStorage.getItem(AKEY)||'[]');if(Array.isArray(L))return L.map(x=>{const o=Object.assign(ADEF(),x);if(!o.uid)o.uid=aUid();return o})}catch(e){}return []}
 function acSave(L){try{localStorage.setItem(AKEY,JSON.stringify(L.filter(l=>+l.kg>0||+l.push>0||l.n.trim()||l.mode==='code'&&l.mid).map(l=>{const o=Object.assign({},l);delete o.p;return o})))}catch(e){}}
 const anum=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:0};
 const AORI={h:['Ngang','Horizontal'],s:['Ngang, gắn sườn','Horizontal, side mount'],v:['Đứng (nâng hạ)','Vertical (lifting)']};
@@ -2012,6 +2017,12 @@ function acBom(L){const R=[],add=(t,m,c,q,d,src)=>{const k=t+'|'+m,f=R.find(x=>x
   add(LV('Trục điện','Electric axis'),p.code,'',q,LV(`Mã trục có mục motor ${p.M.W} W. Xác nhận với Inovance motor ${p.md.m} đi kèm trục hay mua riêng`,`The axis code includes a ${p.M.W} W motor field. Confirm with Inovance whether motor ${p.md.m} ships with the axis or separately`),src);
   if(p.md.ok){const D=DRV[p.md.d];add(LV('Servo drive','Servo drive'),drvName(D.id,false),'',q,'',src);const cb=cablesFor(p.md.m,!!l.brk,l.len);add(LV('Cáp động lực','Power cable'),cb.pw,'',q,'',src);add(LV('Cáp encoder','Encoder cable'),cb.enc,'',q,'',src);add(LV('Bộ pin encoder','Encoder battery kit'),'S6-C4A','',q,'',src)}
   else add(LV('Servo drive','Servo drive'),p.md.d,'',q,'',src)});return R}
+/* đưa trục sang dự án PLC đang mở; gửi lại cùng một trục thì cập nhật, không nhân đôi */
+function actAxes(list){const ax=[];list.forEach(l=>{const p=l.p;if(!p||p.err||!p.md.ok)return;if(!l.uid)l.uid=aUid();for(let j=0;j<Math.max(1,+l.q||1);j++)ax.push({s:p.md.s,d:p.md.d,m:p.md.m,q:1,b:!!+l.brk,fs:false,len:l.len,rext:'',tr:'',tp:'',n:l.n.trim(),jl:'',act:{code:p.code,s:p.M.s,uid:l.uid}})});return ax}
+function actSend(ax,quiet){const U=new Set(ax.map(a=>a.act.uid)),n0=S.axes.length;S.axes=S.axes.filter(a=>!(a.act&&U.has(a.act.uid)));const old=n0-S.axes.length;S.axes.push(...ax);save();
+ if(!quiet){hideSplash();closeWiz();acPlcRefresh()}
+ flash(old?LV(`Đã cập nhật ${ax.length} trục servo trong dự án ${S.pname?'"'+S.pname+'"':'PLC'} (thay ${old} trục gửi trước đó).`,`Updated ${ax.length} servo ax${ax.length===1?'is':'es'} in ${S.pname?'"'+S.pname+'"':'the PLC project'} (replacing ${old} sent earlier).`):LV(`Đã thêm ${ax.length} trục servo vào dự án ${S.pname?'"'+S.pname+'"':'PLC'}.`,`Added ${ax.length} servo ax${ax.length===1?'is':'es'} to ${S.pname?'"'+S.pname+'"':'the PLC project'}.`))}
+function actPendFlush(){if(ACT_PEND&&plcReady()){const a=ACT_PEND;ACT_PEND=null;actSend(a,1)}}
 function acPlcRefresh(){try{upd()}catch(e){}}
 function openAct(fromTop,back){const c={L:acLoad(),k:0};if(!c.L.length)c.L.push(ADEF());
  openWiz({full:1,title:LV('Chọn trục điện','Electric axis selection'),back:back||null,onCancel:fromTop?()=>{}:()=>showSplash(),ctx:c,steps:[{name:'',noFoot:true,render(b){
@@ -2103,10 +2114,16 @@ function openAct(fromTop,back){const c={L:acLoad(),k:0};if(!c.L.length)c.L.push(
    if(p&&p.err)p.E.forEach(x=>x.f.forEach(f=>crit.querySelectorAll(`[data-f="${f}"]`).forEach(el=>(el.closest('label')||el).classList.add('verr'))))};
   const upd=()=>{if(!$('achips'))return;c.L.forEach(l=>l.p=acCalc(l));chips();mid();mark();bom();acSave(c.L)};
   const go=k=>{c.k=Math.max(0,Math.min(k,c.L.length-1));fill();upd()};
-  const toPlc=list=>{if(!plcReady()){openWiz({title:LV('Chưa có dự án PLC','No PLC project yet'),danger:true,ctx:{},finish:LV('Tạo dự án PLC','Create a PLC project'),onCancel:()=>setTimeout(()=>openAct(0,back),0),steps:[{name:'',render(b){b.innerHTML=`<p>${LV('Bạn chưa tạo dự án PLC nên chưa thể đưa trục sang.','You have not created a PLC project yet, so the axes cannot be sent.')}</p><p class="note">${LV('Hãy tạo dự án PLC trước (chọn PLC, hoặc bắt đầu từ cấu hình mẫu), rồi quay lại phần chọn trục và bấm nút này lần nữa. Danh sách trục đã chọn vẫn được giữ.','Create a PLC project first (pick a PLC or start from a sample), then come back to axis selection and press this button again. Your axis list is kept.')}</p>`}}],done:()=>{setTimeout(()=>openStart(1),0)}});return}
-   const ax=[];list.forEach(l=>{const p=l.p;if(!p||p.err||!p.md.ok)return;for(let j=0;j<Math.max(1,+l.q||1);j++)ax.push({s:p.md.s,d:p.md.d,m:p.md.m,q:1,b:!!+l.brk,fs:false,len:l.len,rext:'',tr:'',tp:'',n:'',jl:'',act:{code:p.code,s:p.M.s}})});
-   if(!ax.length){flash(LV('Chưa có trục nào để đưa sang.','No axis to send.'));return}
-   S.axes.push(...ax);save();hideSplash();closeWiz();acPlcRefresh();flash(LV(`Đã thêm ${ax.length} trục servo vào cấu hình PLC + Servo.`,`Added ${ax.length} servo ax${ax.length===1?'is':'es'} to the PLC + Servo configuration.`))};
+  const toPlc=list=>{const ax=actAxes(list);acSave(c.L);if(!ax.length){flash(LV('Chưa có trục nào để đưa sang.','No axis to send.'));return}
+   if(plcReady()){actSend(ax);return}
+   const P=wsProjAll().filter(x=>x.S&&x.S.plc&&plcBy(x.S.plc));
+   openWiz({title:LV('Đưa trục vào dự án PLC nào?','Send the axes to which PLC project?'),ctx:{},onCancel:()=>setTimeout(()=>openAct(0,back),0),steps:[{name:'',noFoot:true,render(b){
+    b.innerHTML=`<p class="note" style="margin-top:0">${LV(`Dự án đang mở chưa chọn PLC. Chọn một dự án đã lưu, hoặc tạo dự án mới: app sẽ tự đưa ${ax.length} trục vào ngay khi bạn chọn xong PLC.`,`The open project has no PLC yet. Pick a saved project, or create a new one: the app adds the ${ax.length} ax${ax.length===1?'is':'es'} as soon as you pick a PLC.`)}</p>
+     <div class="modes" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${P.map((x,i)=>`<div class="mode pjcard"><div class="pimg" style="height:100px">${imgFor(x.S.plc)?`<img src="${imgFor(x.S.plc)}" alt="" style="max-height:90px">`:IC.plc}</div><p><b translate="no">${esc(x.name)}</b><br>${esc(wsSum(x))}</p><button class="pri" data-pj="${i}">${LV('Đưa vào dự án này','Send to this project')}</button></div>`).join('')}
+     <div class="mode pjcard"><div class="pimg" style="height:100px">${IC.plc}</div><p><b>${LV('Dự án PLC mới','New PLC project')}</b><br>${LV('Chọn PLC trước, trục được thêm sau đó.','Pick a PLC first, the axes are added right after.')}</p><button data-pjnew="1">${LV('+ Tạo dự án PLC mới','+ New PLC project')}</button></div></div>`;
+    b.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+     if(t.dataset.pj!=null){const x=P[+t.dataset.pj];wsStore();wsLoad(x);actSend(ax);return}
+     if(t.dataset.pjnew){ACT_PEND=ax;closeWiz();hideSplash();setTimeout(()=>openStart(1),0)}}}}]})};
   let tmr;
   crit.oninput=e=>{const el=e.target.closest('[data-f]');if(!el||el.classList.contains('vseg'))return;const l=c.L[c.k],f=el.dataset.f;
    if(el.type==='checkbox')l[f]=el.checked?1:0;else if(f==='q')l.q=Math.max(1,+el.value||1);else l[f]=el.value;
@@ -2542,7 +2559,7 @@ function openVfd(fromTop,back){const c={L:vfdLoad(),k:0};if(!c.L.length)c.L.push
   go(0)}}]})}
 /* ---------- trang chọn hệ thống (sau màn hình chờ) ---------- */
 const HUBVFD=`<div class="hubpics" role="img" aria-label="Biến tần Inovance">${[['MD600',66],['MD630',88],['MD800',78],['MD290',100],['MD520a',114]].map(([k,h])=>`<figure><img src="${VIMG[k]}" alt="" style="height:${h}px"><figcaption>${k.slice(0,5)}</figcaption></figure>`).join('')}</div>`;
-function openHub(){openWiz({title:'Chọn hệ thống cần cấu hình',onCancel:()=>showSplash(),steps:[{name:'',noFoot:true,render(b){
+function openHub(){openWiz({title:'Chọn hệ thống cần cấu hình',onCancel:()=>{if(cfgEmpty())showSplash()},steps:[{name:'',noFoot:true,render(b){
  b.innerHTML=`<div class="modes hub">${[['plc',SIC.dev,'Hệ thống PLC + HMI + Servo','Chọn PLC, module I/O, servo, HMI và card mở rộng. App ghép thành sơ đồ hệ thống và kiểm tra lỗi.','Vào cấu hình hệ thống'],
   ['vfd',HUBVFD,'Hệ thống biến tần','Chọn biến tần MD600, MD630, MD290, MD520, MD800, MD880 theo tải. App chọn model, card, điện trở hãm và xuất danh sách vật tư.','Vào chọn biến tần'],
   ['rb',HUBRB(),LV('Hệ thống robot','Robot systems'),LV('Chọn robot SCARA, 6 trục, cobot theo tải và tầm với. App chọn bộ điều khiển, kết nối PLC, card cho thiết bị ngoại vi, nguồn cấp và xuất danh sách vật tư.','Choose SCARA, 6-axis or cobot by payload and reach. The app picks the controller, PLC link, cards for peripherals, power supply and exports a bill of materials.'),LV('Vào chọn robot','Choose a robot')],
@@ -2565,6 +2582,10 @@ function wsStore(){if(wsEmpty())return null;const P=wsProjAll();let id=wsCur(),i
  if(!id){id=wsId();wsSetCur(id)}
  const name=S.pname||(i>=0?P[i].name:wsAutoName(P));const rec=wsRec(name,id);
  if(i>=0)P[i]=rec;else P.unshift(rec);S.pname=name;save();saveProj(P);return rec}
+/* có PLC là tính 1 dự án: tự lưu vào danh sách, cập nhật khi cấu hình đổi */
+function wsAuto(){if(typeof plcReady!=='function'||!plcReady())return;const id=wsCur(),P=wsProjAll(),i=id?P.findIndex(x=>x.id===id):-1;
+ if(i>=0){const a=structuredClone(S);delete a.pname;if(JSON.stringify(a)===JSON.stringify(P[i].S))return}
+ const r=wsStore();if(r&&i<0)flash(LV(`Đã tạo dự án "${r.name}". Dự án được tự lưu khi bạn thay đổi.`,`Project "${r.name}" created. It is saved automatically as you make changes.`))}
 function wsLoad(rec){S=sanitize(structuredClone(rec.S||PRESETS.blank));S.pname=rec.name;if(plcBy(S.plc))S.plcOk=1;save();
  wsSetCur(rec.id);upd()}
 function wsBlank(){S=structuredClone(PRESETS.blank);S.ver='int';save();wsSetCur('');upd()}
