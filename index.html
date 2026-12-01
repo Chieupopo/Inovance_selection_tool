@@ -1524,19 +1524,19 @@ const RTYP={'6ax':['Robot 6 trục','6-axis robot'],scara:['SCARA','SCARA'],cobo
 const rT=t=>LV(RTYP[t][0],RTYP[t][1]);
 /* m, loại, tải max kg, tải định mức kg (SCARA), tầm với mm, lặp lại ±mm, hành trình Z mm, IP, nặng kg, kVA, kW TB, bộ điều khiển, lắp đặt, ảnh, chu kỳ s, cáp mềm */
 const RB=[
- ['IR-R4-56S-INT','6ax',4,0,560.6,0.01,0,40,24,2,0.5,'IRCB501-6LD-INT','fc','R4',0,1,'R4'],
- ['IR-R4H-54S-INT','6ax',4,0,545.7,0.02,0,40,24.5,2,0.5,'IRCB501-6LD-INT','fc','R4H',0,1,'R4H'],
+ ['IR-R4-56S-INT','6ax',4,0,560.6,0.01,0,40,24,2,0.5,'IRCB501-6LD-INT','f','R4',0,1,'R4'],
+ ['IR-R4H-54S-INT','6ax',4,0,545.7,0.02,0,40,24.5,2,0.5,'IRCB501-6LD-INT','f','R4H',0,1,'R4H'],
  ['IR-R7H-70S-INT','6ax',7,0,722.3,0.015,0,40,31,2,0.5,'IRCB501-6LD-INT','fc','R7H',0,1,'R7H'],
  ['IR-R7H-90S-INT','6ax',7,0,911.9,0.02,0,40,33,2,0.5,'IRCB501-6LD-INT','fc','R7H',0,1,'R7H'],
  ['IR-R11-90S-INT','6ax',11.3,0,901.9,0.02,0,40,45,3,0.6,'IRCB501-6FD-INT','f','R11',0,1,'R11'],
  ['IR-R10-110S-INT','6ax',10,0,1101.6,0.02,0,40,48,3,0.6,'IRCB501-6FD-INT','f','R10',0,1,'R10'],
  ['IR-R10H-120S-INT','6ax',10,0,1201.2,0.025,0,40,50,3,0.6,'IRCB501-6FD-INT','f','R10H',0,1,'R10H'],
- ['IR-R10-140S-INT','6ax',10,0,1422,0.05,0,65,130,3,0.6,'IRCB501-6ND-INT','fc','R25',0,0,'R10P'],
- ['IR-R16-210S-INT','6ax',16,0,2107,0.03,0,65,260,5,1,'IRCB501-6FD-INT','fc','R25',0,1,'R25'],
- ['IR-R25-178S-INT','6ax',25,0,1783,0.03,0,65,255,5,1,'IRCB501-6ND-INT','fc','R25',0,1,'R25'],
+ ['IR-R10-140S-INT','6ax',10,0,1422,0.05,0,65,130,3,0.6,'IRCB501-6ND-INT','f','R25',0,0,'R10P'],
+ ['IR-R16-210S-INT','6ax',16,0,2107,0.03,0,65,260,5,1,'IRCB501-6FD-INT','f','R25',0,1,'R25'],
+ ['IR-R25-178S-INT','6ax',25,0,1783,0.03,0,65,255,5,1,'IRCB501-6ND-INT','f','R25',0,1,'R25'],
  ['IR-S4-40Z15S-INT','scara',4,2,400,0.01,150,0,12,2,0.3,'IRCB501-4AD-INT','f','S4',0.342,1],
- ['IR-TS4-35Z15S-INT','scara',4,2,350,0.01,150,0,18.5,2,0.3,'IRCB501-4CD-INT','f','TS4',0.306,1],
- ['IR-TS5-55Z15S-INT','scara',5,2,550,0.015,150,0,20,2,0.3,'IRCB501-4CD-INT','f','TS5',0.351,1],
+ ['IR-TS4-35Z15S-INT','scara',4,2,350,0.01,150,0,18.5,2,0.3,'IRCB501-4CD-INT','c','TS4',0.306,1],
+ ['IR-TS5-55Z15S-INT','scara',5,2,550,0.015,150,0,20,2,0.3,'IRCB501-4CD-INT','c','TS5',0.351,1],
  ['IR-S7-50Z20S-INT','scara',7,3,500,0.02,200,0,17,2,0.3,'IRCB501-4CD-INT','f','S7',0.351,1],
  ['IR-S7-60Z20S-INT','scara',7,3,600,0.02,200,0,17.5,2,0.3,'IRCB501-4CD-INT','f','S7',0.36,1],
  ['IR-S7-70Z20S-INT','scara',7,3,700,0.02,200,0,19,2,0.3,'IRCB501-4CD-INT','f','S7',0.375,1],
@@ -1554,7 +1554,7 @@ const RB=[
  ['IR-U8-78-S5','cobot',8,0,780.5,0.02,0,54,22.5,0,0.4,'IRCB600-6BD','fcw','U8',0,0],
  ['IR-U18-100-S5','cobot',18,0,1046,0.03,0,54,37.5,0,0.55,'IRCB600-6CD','fcw','U18',0,0],
  ['IR-U13-130-S5','cobot',13,0,1301,0.03,0,54,39.5,0,0.55,'IRCB600-6CD','fcw','U13',0,0]
-].map(a=>({m:a[0],t:a[1],kg:a[2],kr:a[3],reach:a[4],rep:a[5],z:a[6],ip:a[7],w:a[8],kva:a[9],kw:a[10],ctl:a[11],mt:a[12],img:a[13],cyc:a[14],flex:a[15],arm:a[16]||''}));
+].map(a=>({m:a[0],t:a[1],kg:a[2],kr:a[3],reach:a[4],rep:a[5],z:a[6],ip:a[7],w:a[8],kva:a[9],kw:a[10],ctl:a[11],mt:a[12],img:a[13],cyc:a[14],flex:a[15],arm:a[16]||'',mtx:['R4','R4H','R10P','R25'].includes(a[16])}));
 /* bộ điều khiển */
 const RCTL={
  'IRCB501-4AD-INT':{f:'501',v:'1 pha 200–240 VAC',a:10,p:3.1,ip:20,dim:'330×338.5×130 mm',w:8,img:'C501',g:'std'},
@@ -1615,7 +1615,7 @@ function rbWhy(R,r){const kg=rnum(r.kg),reach=rnum(r.reach),rep=rnum(r.rep),z=rn
  if(z>0&&R.t==='scara'&&z>R.z)return (rbWhy.f='z',LV(`hành trình Z ${R.z} mm, cần ${z} mm`,`Z stroke ${R.z} mm, need ${z} mm`));
  const ip=ripOf(R,r),need=r.env==='ip65'?65:r.env==='ip54'?54:0;
  if(need&&ip<need)return (rbWhy.f='env',R.t==='scara'?LV('tài liệu SCARA không nêu cấp IP, chỉ dùng môi trường thường','the SCARA documents give no IP rating, standard environment only'):LV(`cấp bảo vệ IP${ip}, cần IP${need}`,`IP${ip} rating, need IP${need}`));
- if(!R.mt.includes(r.mnt))return (rbWhy.f='mnt',LV(`chỉ lắp ${R.mt.split('').map(k=>RMNT[k][0].toLowerCase()).join(', ')}`,`mounts on ${R.mt.split('').map(k=>RMNT[k][1].toLowerCase()).join(', ')} only`));
+ if(!R.mt.includes(r.mnt))return (rbWhy.f='mnt',LV(`chỉ lắp ${R.mt.split('').map(k=>RMNT[k][0].toLowerCase()).join(', ')}`+(R.mtx&&r.mnt==='c'?' (lắp trần cần xác nhận)':''),`mounts on ${R.mt.split('').map(k=>RMNT[k][1].toLowerCase()).join(', ')} only`+(R.mtx&&r.mnt==='c'?' (ceiling to confirm)':'')));
  if(r.sup==='48dc'&&R.t!=='cobot')return (rbWhy.f='sup',LV('bộ điều khiển IRCB501 dùng 1 pha 220 VAC, không có bản 48 VDC','the IRCB501 controller needs 1-phase 220 VAC, there is no 48 VDC version'));
  if(!RPLCOK[C.f][r.plc])return (rbWhy.f='plc',LV(`bộ điều khiển ${rctlOf(R,r)} không hỗ trợ ${rPlc(r.plc)} theo tài liệu`,`the ${rctlOf(R,r)} controller does not support ${rPlc(r.plc)} in the documents`));
  if(+r.ext>0&&C.f==='600')return (rbWhy.f='ext',LV('IRCB600 chưa hỗ trợ EtherCAT master nên không điều khiển được trục servo ngoài','IRCB600 does not yet support EtherCAT master, so it cannot drive external servo axes'));
@@ -1648,7 +1648,6 @@ function rbWarn(R,r,acc){const W=[],kg=rnum(r.kg),reach=rnum(r.reach),C=rctlOf(R
  if(R.t==='scara'&&kg>R.kr)W.push(LV(`Tải ${kg} kg vượt tải định mức ${R.kr} kg (tối đa ${R.kg} kg). Robot phải chạy giảm tốc, giảm gia tốc. Nên kiểm tra chu kỳ thực tế.`,`Payload ${kg} kg is above the rated ${R.kr} kg (max ${R.kg} kg). The robot must run with lower speed and acceleration. Check the real cycle time.`));
  else if(kg>R.kg*0.8)W.push(LV(`Tải ${kg} kg đã trên 80% tải tối đa ${R.kg} kg. Nhớ tính cả khối lượng tay gắp và mô men quán tính cổ tay.`,`Payload ${kg} kg is above 80% of the ${R.kg} kg maximum. Include the gripper weight and wrist inertia.`));
  if(reach>R.reach*0.9)W.push(LV(`Tầm với cần ${reach} mm sát giới hạn ${R.reach} mm. Ở rìa vùng làm việc robot khó đổi hướng cổ tay.`,`The ${reach} mm reach is close to the ${R.reach} mm limit. Wrist orientation is limited at the edge of the work area.`));
- if(r.mnt==='c'&&['R4','R4H','R10P','R25'].includes(R.arm))W.push(LV('Trang thông số model ghi lắp được trên trần, nhưng bảng tổng hợp trong cùng tài liệu chỉ ghi lắp sàn. Xác nhận với Inovance trước khi đặt hàng.','The model page says ceiling mounting is allowed, but the summary table in the same guide lists floor only. Confirm with Inovance before ordering.'));
  if(/-GS/.test(R.m))W.push(LV('Dòng G là bản hiệu năng cao. Tài liệu ghi cần liên hệ hỗ trợ kỹ thuật Inovance khi chọn.','The G line is the high-performance version. The guide says to contact Inovance technical support.'));
  if(RCTL[C].dc)W.push(LV('Tài liệu ghi dòng vào IRCB600-6AC là 12 A ở 48 VDC với công suất ra tối đa 2.6 kW. Hai số này không khớp nhau (2.6 kW ở 48 V khoảng 54 A). Xác nhận dòng nguồn DC với Inovance trước khi chọn ắc quy, cầu chì.','The guide gives 12 A input for IRCB600-6AC at 48 VDC with 2.6 kW max output. These do not agree (2.6 kW at 48 V is about 54 A). Confirm the DC current with Inovance before sizing the battery and fuse.'));
  if(r.plc==='mrtu'&&per.includes('eg'))W.push(LV('Bộ điều khiển chỉ có 1 cổng RS485. PLC đã dùng Modbus RTU thì tay gắp điện phải điều khiển bằng I/O, hoặc đổi PLC sang giao tiếp Ethernet.','The controller has only one RS485 port. With the PLC on Modbus RTU, drive the electric gripper with I/O, or move the PLC to an Ethernet protocol.'));
@@ -1694,7 +1693,7 @@ function rbFails(R,r){const y=Object.assign({},r),F=[],NEU={typ:{typ:'auto'},col
  for(let n=0;n<15;n++){const m=rbWhy(R,y);if(!m)break;const f=rbWhy.f;F.push(f);(rbFails.M=rbFails.M||{})[f]=m;F.m=(F.m||[]).concat(m);Object.assign(y,NEU[f])}return F}
 function rbBlame(r,rej){let best=99,fs=[];rej.forEach(x=>{const F=rbFails(x.R,r).filter(f=>f!=='typ'||r.typ==='auto');if(!F.length)return;if(F.length<best){best=F.length;fs=F.slice()}else if(F.length===best)F.forEach(f=>{if(!fs.includes(f))fs.push(f)})});
  if(!fs.length)fs=['typ'];fs=fs.slice(0,4);
- const msg={kg:LV(`Robot lớn nhất trong tài liệu tải tối đa 60 kg (SCARA IR-GS60), 25 kg (6 trục IR-R25), 18 kg (cobot IR-U18).`,`The largest robots in the documents carry 60 kg (SCARA IR-GS60), 25 kg (6-axis IR-R25), 18 kg (cobot IR-U18).`),reach:LV('Tầm với lớn nhất 2107 mm (IR-R16), SCARA 1200 mm, cobot 1301 mm.','Longest reach is 2107 mm (IR-R16), SCARA 1200 mm, cobot 1301 mm.'),rep:LV('Độ lặp lại tốt nhất ±0.01 mm (IR-R4, IR-S4, IR-TS4).','Best repeatability is ±0.01 mm (IR-R4, IR-S4, IR-TS4).'),z:LV('Hành trình Z lớn nhất 420 mm (SCARA 20–35 kg).','Longest Z stroke is 420 mm (20–35 kg SCARA).'),env:LV('Chỉ IR-R10-140, IR-R16, IR-R25 (IP65) và cobot (IP54, bản DC IP67) chịu được môi trường này.','Only IR-R10-140, IR-R16, IR-R25 (IP65) and the cobots (IP54, DC version IP67) suit this environment.'),mnt:LV('SCARA chỉ lắp sàn. Lắp tường chỉ có cobot.','SCARA is floor mount only. Wall mounting is cobot only.'),plc:LV(`Bộ điều khiển cobot IRCB600 không có ${rPlc(r.plc)}. Cobot nối PLC bằng I/O số, EtherCAT, EtherNet/IP, Modbus TCP, TCP/IP hoặc Modbus RTU.`,`The IRCB600 cobot controller has no ${rPlc(r.plc)}. Cobots link to a PLC by digital I/O, EtherCAT, EtherNet/IP, Modbus TCP, TCP/IP or Modbus RTU.`),ext:LV('Chỉ IRCB501 (robot 6 trục, SCARA) điều khiển được trục ngoài.','Only IRCB501 (6-axis, SCARA) drives external axes.'),di:LV('Cobot chỉ có 16 DI / 16 DO.','Cobots have only 16 DI / 16 DO.'),ai:LV('Cobot chỉ có 2 AI / 2 AO.','Cobots have only 2 AI / 2 AO.'),typ:LV('Loại robot đã chọn không có model nào đạt.','No model of the chosen type fits.'),col:LV('Làm việc cạnh người chỉ có cobot.','Only cobots work next to people.'),sup:LV('48 VDC chỉ có cobot bản DC.','48 VDC is the cobot DC version only.'),cf:LV('IR-R10-140 chỉ có cáp robot loại thường.','IR-R10-140 has the standard robot cable only.')};
+ const msg={kg:LV(`Robot lớn nhất trong tài liệu tải tối đa 60 kg (SCARA IR-GS60), 25 kg (6 trục IR-R25), 18 kg (cobot IR-U18).`,`The largest robots in the documents carry 60 kg (SCARA IR-GS60), 25 kg (6-axis IR-R25), 18 kg (cobot IR-U18).`),reach:LV('Tầm với lớn nhất 2107 mm (IR-R16), SCARA 1200 mm, cobot 1301 mm.','Longest reach is 2107 mm (IR-R16), SCARA 1200 mm, cobot 1301 mm.'),rep:LV('Độ lặp lại tốt nhất ±0.01 mm (IR-R4, IR-S4, IR-TS4).','Best repeatability is ±0.01 mm (IR-R4, IR-S4, IR-TS4).'),z:LV('Hành trình Z lớn nhất 420 mm (SCARA 20–35 kg).','Longest Z stroke is 420 mm (20–35 kg SCARA).'),env:LV('Chỉ IR-R10-140, IR-R16, IR-R25 (IP65) và cobot (IP54, bản DC IP67) chịu được môi trường này.','Only IR-R10-140, IR-R16, IR-R25 (IP65) and the cobots (IP54, DC version IP67) suit this environment.'),mnt:LV('Lắp trần: SCARA treo ngược IR-TS4/TS5, 6 trục IR-R7H, cobot. Lắp tường: chỉ cobot. SCARA còn lại chỉ lắp sàn.','Ceiling: inverted SCARA IR-TS4/TS5, 6-axis IR-R7H, cobots. Wall: cobots only. Other SCARAs: floor only.'),plc:LV(`Bộ điều khiển cobot IRCB600 không có ${rPlc(r.plc)}. Cobot nối PLC bằng I/O số, EtherCAT, EtherNet/IP, Modbus TCP, TCP/IP hoặc Modbus RTU.`,`The IRCB600 cobot controller has no ${rPlc(r.plc)}. Cobots link to a PLC by digital I/O, EtherCAT, EtherNet/IP, Modbus TCP, TCP/IP or Modbus RTU.`),ext:LV('Chỉ IRCB501 (robot 6 trục, SCARA) điều khiển được trục ngoài.','Only IRCB501 (6-axis, SCARA) drives external axes.'),di:LV('Cobot chỉ có 16 DI / 16 DO.','Cobots have only 16 DI / 16 DO.'),ai:LV('Cobot chỉ có 2 AI / 2 AO.','Cobots have only 2 AI / 2 AO.'),typ:LV('Loại robot đã chọn không có model nào đạt.','No model of the chosen type fits.'),col:LV('Làm việc cạnh người chỉ có cobot.','Only cobots work next to people.'),sup:LV('48 VDC chỉ có cobot bản DC.','48 VDC is the cobot DC version only.'),cf:LV('IR-R10-140 chỉ có cáp robot loại thường.','IR-R10-140 has the standard robot cable only.')};
  return fs.map(f=>({f:f==='di'?['di','do']:f==='ai'?['ai','ao']:[f],m:msg[f]||''}))}
 function rbRejTop(rej,r){const seen={},out=[];rej.forEach(x=>{if(r.typ!=='auto'&&x.R.t!==r.typ)return;const k=x.R.m.replace(/-\d.*$/,'');if(seen[k])return;seen[k]=1;const F=rbFails(x.R,r),M=(F.m||[]).filter((m,i)=>F[i]!=='typ'||r.typ==='auto');if(!M.length)return;out.push({s:x.R.m,n:M.length,why:M.join('; ')})});return out.sort((a,b)=>a.n-b.n).slice(0,10)}
 function rbFix(r,E){const F=[],tryS=(set,t)=>{const y=Object.assign({},r,set);if(rbCheck(y).length)return;const {ok}=rbList(y);if(ok.length&&!F.some(x=>x.t===t))F.push({t,set,m:rmodel(ok[0],y)})};
@@ -1777,13 +1776,13 @@ function openRobot(fromTop,back){const c={L:rbLoad(),k:0};if(!c.L.length)c.L.pus
    const R=p.R,K=RCTL[p.ctl],q=Math.max(1,+l.q||1),ip=ripOf(R,l);
    const spec=[[LV('Loại','Type'),rT(R.t)],[LV('Tải tối đa','Max payload'),R.kg+' kg'+(R.kr?LV(` (định mức ${R.kr} kg)`,` (rated ${R.kr} kg)`):'')],[LV('Tầm với','Reach'),R.reach+' mm'],[LV('Độ lặp lại','Repeatability'),'±'+R.rep+' mm']]
     .concat(R.z?[[LV('Hành trình Z','Z stroke'),R.z+' mm']]:[]).concat(R.cyc?[[LV('Chu kỳ chuẩn','Standard cycle'),R.cyc+' s']]:[])
-    .concat([[LV('Cấp bảo vệ','Protection'),ip?'IP'+ip+(R.arm==='R25'||R.arm==='R10P'?LV(' (cổ tay IP67)',' (wrist IP67)'):''):LV('Tài liệu không nêu','Not stated')],[LV('Khối lượng robot','Robot weight'),R.w+' kg'],[LV('Lắp đặt','Mounting'),R.mt.split('').map(k=>rL(RMNT[k])).join(', ')],].concat(R.t==='cobot'?[]:[[LV('Cáp robot','Robot cable'),l.cl+' m, '+(l.cf==='flex'?LV('mềm','high-flex'):LV('thường','standard'))]]).concat([
+    .concat([[LV('Cấp bảo vệ','Protection'),ip?'IP'+ip+(R.arm==='R25'||R.arm==='R10P'?LV(' (cổ tay IP67)',' (wrist IP67)'):''):null],[LV('Khối lượng robot','Robot weight'),R.w+' kg'],[LV('Lắp đặt','Mounting'),R.mt.split('').map(k=>rL(RMNT[k])).join(', ')+(R.mtx?LV(' (trần: cần xác nhận)',' (ceiling: to confirm)'):'')],].concat(R.t==='cobot'?[]:[[LV('Cáp robot','Robot cable'),l.cl+' m, '+(l.cf==='flex'?LV('mềm','high-flex'):LV('thường','standard'))]]).concat([
      [LV('Công suất tiêu thụ TB','Average power'),(R.kva?R.kva+' kVA ('+R.kw+' kW)':R.kw*1000+' W')],[LV('Kết nối PLC','PLC link'),rPlc(l.plc)]]));
    const cs=[[LV('Nguồn vào','Input'),LANG==='en'?K.v.replace('1 pha','1-phase'):K.v],[LV('Dòng vào','Input current'),K.a+' A'+(q>1?LV(` (×${q} = ${K.a*q} A)`,` (×${q} = ${K.a*q} A)`):'')],[LV('Công suất ra tối đa','Max output power'),K.p+' kW'],[LV('Cấp bảo vệ','Protection'),'IP'+K.ip]].concat(K.dim?[[LV('Kích thước','Size'),K.dim+(K.w?', '+K.w+' kg':'')]]:[]);
    el.innerHTML=`<div class="vcard"><div class="vhead"><div><div class="vbadge">${esc(rT(R.t))}</div><div class="vmodel" translate="no">${esc(p.m)}</div>
-    <div class="vcode"><span style="color:var(--warn)">${LV('Chưa có mã đặt hàng trong tài liệu','No order code in the documents')}</span>${q>1?` · ${LV('SL','Qty')} ${q}`:''}</div></div>${rimg(R.t==='cobot'?R.img:R.img,RCAP(R,l))}</div>
+    ${q>1?`<div class="vcode">${LV('SL','Qty')} ${q}</div>`:''}</div>${rimg(R.t==='cobot'?R.img:R.img,RCAP(R,l))}</div>
     ${p.warn.map(t=>`<div class="vwarn">${esc(t)}</div>`).join('')}
-    <dl class="vspec">${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
+    <dl class="vspec">${spec.filter(x=>x[1]!=null).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
     <h4>${LV('Bộ điều khiển','Controller')}</h4>
     <div class="vhead"><div><div class="vmodel sm" translate="no">${esc(p.ctl)}</div><div class="vcode">${K.g?esc(rL(RCG[K.g])):K.dc?LV('Bộ điều khiển cobot bản 48 VDC','Cobot controller, 48 VDC version'):LV('Bộ điều khiển cobot','Cobot controller')}</div></div>${rimg(K.img,LV('Ảnh minh hoạ ','Illustration: ')+p.ctl.replace(/-.*$/,''),1)}</div>
     <dl class="vspec">${cs.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
@@ -1921,11 +1920,11 @@ function aTry(M,i,r){const kg=anum(r.kg),tr=anum(r.tr),sp=aSpeed(r),push=anum(r.
  else{if(r.ori==='v'){if(M.vt[i]==null||M.vt[i]===0)return {why:LV(`bước ${M.L[i]} không dùng cho trục đứng`,`lead ${M.L[i]} cannot be used vertically`),f:'ori'};if(kg>M.vt[i])return {why:LV(`tải đứng tối đa ${M.vt[i]} kg`,`max vertical load ${M.vt[i]} kg`),f:'kg'}}
   else if(kg>M.h[i])return {why:LV(`tải ngang tối đa ${M.h[i]} kg`,`max horizontal load ${M.h[i]} kg`),f:'kg'};
   if(push>M.f[i])return {why:LV(`lực định mức ${M.f[i]} N, cần ${push} N`,`rated force ${M.f[i]} N, need ${push} N`),f:'push'}}
- let mo=0;if(off>0&&M.my){const a=sp>0?sp/1000/ACC_T:0;mo=kg*(g+a)*off/1000;const lim=Math.min(M.my,M.mp,M.mr);if(mo>lim)return {why:LV(`mô men do lệch tâm khoảng ${mo.toFixed(0)} N·m, cho phép ${lim} N·m`,`offset moment about ${mo.toFixed(0)} N·m, allowed ${lim} N·m`),f:'off'};if(mo>lim*0.5)W.push(LV(`Mô men lệch tâm khoảng ${mo.toFixed(0)} N·m, trên 50% mức cho phép ${lim} N·m. Kiểm tra lại bảng khoảng lệch cho phép trong catalog.`,`Offset moment about ${mo.toFixed(0)} N·m is above 50% of the ${lim} N·m allowed. Check the overhang table in the catalog.`))}
- if(!M.push){const cap=r.ori==='v'?M.vt[i]:M.h[i];if(kg>cap*0.8)W.push(LV(`Tải ${kg} kg đã trên 80% tải tối đa ${cap} kg.`,`Load ${kg} kg is above 80% of the ${cap} kg maximum.`))}
- else if(F>M.f[i]*0.8)W.push(LV(`Lực cần khoảng ${Math.round(F)} N, trên 80% lực định mức ${M.f[i]} N.`,`Force about ${Math.round(F)} N is above 80% of the ${M.f[i]} N rating.`));
- if(sp>vmax*0.9&&sp>0)W.push(LV(`Tốc độ ${sp} mm/s sát giới hạn ${vmax} mm/s.`,`Speed ${sp} mm/s is close to the ${vmax} mm/s limit.`));
- if(M.lc&&T>M.lc)W.push(LV(`Hành trình ${T} mm vượt ${M.lc} mm nên vít me có thể võng, tốc độ tối đa giảm còn khoảng ${vmax} mm/s (ước tính theo bảng tốc độ - hành trình của catalog).`,`Travel ${T} mm exceeds ${M.lc} mm so the screw may whip; max speed drops to about ${vmax} mm/s (estimated from the catalog speed-travel table).`));
+ let mo=0;if(off>0&&M.my){const a=sp>0?sp/1000/ACC_T:0;mo=kg*(g+a)*off/1000;const lim=Math.min(M.my,M.mp,M.mr);if(mo>lim)return {why:LV(`mô men do lệch tâm khoảng ${mo.toFixed(0)} N·m, cho phép ${lim} N·m`,`offset moment about ${mo.toFixed(0)} N·m, allowed ${lim} N·m`),f:'off'};if(mo>lim*0.5)W.push(LV(`Mô men lệch tâm ${mo.toFixed(0)}/${lim} N·m, trên 50%.`,`Offset moment ${mo.toFixed(0)}/${lim} N·m, above 50%.`))}
+ if(!M.push){const cap=r.ori==='v'?M.vt[i]:M.h[i];if(kg>cap*0.8)W.push(LV(`Tải ${kg}/${cap} kg, trên 80%.`,`Load ${kg}/${cap} kg, above 80%.`))}
+ else if(F>M.f[i]*0.8)W.push(LV(`Lực ${Math.round(F)}/${M.f[i]} N, trên 80%.`,`Force ${Math.round(F)}/${M.f[i]} N, above 80%.`));
+ if(sp>vmax*0.9&&sp>0)W.push(LV(`Tốc độ ${sp}/${vmax} mm/s, sát giới hạn.`,`Speed ${sp}/${vmax} mm/s, near the limit.`));
+ if(M.lc&&T>M.lc)W.push(LV(`Hành trình trên ${M.lc} mm: tốc độ tối đa giảm còn ${vmax} mm/s.`,`Stroke over ${M.lc} mm: max speed drops to ${vmax} mm/s.`));
  return {M,i,T,vmax,F,mo,W}}
 function acPick(r,nofix){const kg=anum(r.kg),tr=anum(r.tr),push=anum(r.push);if(!(kg>0||push>0)||!(tr>0))return null;
  const E=[];if(anum(r.tm)>0&&anum(r.tm)<=ACC_T+0.01&&!(anum(r.sp)>0))E.push({f:['tm'],m:LV('Thời gian di chuyển phải lớn hơn 0.2 s (thời gian tăng giảm tốc catalog dùng).','Move time must be above 0.2 s (the catalog accel/decel time).')});
@@ -1943,15 +1942,15 @@ function acPick(r,nofix){const kg=anum(r.kg),tr=anum(r.tr),push=anum(r.push);if(
  const others=[];AORD.forEach(s=>{const o=ok.find(x=>x.M.s===s&&x!==P);if(o&&others.length<3)others.push(o)});if(P!==ok[0]&&!others.includes(ok[0]))others.unshift(ok[0]);
  return acBuild(P,r,ok,others.slice(0,3),rej)}
 function acBuild(x,r,ok,others,rej){const M=x.M,md=aMotDrv(M,r),code=aCode(M,x.i,x.T,r),W=x.W.slice(),N=[];
- if(r.ori==='v'&&!r.brk)W.unshift(LV('Trục đứng nên chọn motor có phanh để tải không rơi khi mất điện. Bật ô "Motor có phanh".','A vertical axis should use a brake motor so the load cannot drop on power loss. Tick "Brake motor".'));
- if(M.s==='GY')N.push(LV('Dòng GY dạng cần đẩy: khi có tải hướng kính cần thêm ray dẫn hướng phụ bên ngoài.','GY rod type: radial loads need an external auxiliary guide rail.'));
- if(M.push)N.push(LV('Xi lanh LY: tránh tạo mô men xoắn lên cần đẩy. Mã ghép mặc định lắp mặt bích trước (FA), đầu cần ren trong (IS), đổi theo kết cấu máy.','LY cylinder: avoid torque on the rod. The code uses front flange mounting (FA) and an internal-thread rod end (IS) by default, change them to suit the machine.'));
- if(M.s==='LEB')N.push(LV(`LEB dùng hộp số tỉ số ${M.L[x.i]}:1 do Inovance cấp. Mã ghép theo quy tắc catalog, nên xác nhận lại với Inovance.`,`LEB uses a ${M.L[x.i]}:1 reducer supplied by Inovance. The code follows the catalog rule, confirm it with Inovance.`));
- if((M.s==='LB'||M.s==='LBC'||M.s==='LEB')&&r.pos==='S')N.push(LV('Trục đai không có kiểu motor thẳng trục, app dùng motor gắn bên trái.','Belt axes have no inline motor, the app uses a left-side motor.'));
- if(M.s==='LY'&&(r.pos==='L'||r.pos==='R'))N.push(LV('LY chỉ có motor thẳng trục hoặc gập xuống.','LY only offers inline or folded-down motors.'));
- if(r.sq==='0')N.push(LV('Không chọn cảm biến: trục về gốc bằng va chạm (catalog có hỗ trợ), không cần cảm biến gốc, giới hạn.','No sensors: the axis homes by collision (supported in the catalog), without home or limit sensors.'));
- N.push(LV(`Tăng, giảm tốc trong catalog đặt 0.2 s. Tốc độ thực tế phụ thuộc thời gian tăng tốc và cách chỉnh máy.`,`The catalog assumes 0.2 s accel/decel. Real speed depends on accel time and tuning.`));
- if(!M.mot)N.push(LV(`Motor ${md.m} chọn theo công suất ${M.W} W và bảng ghép drive. Catalog chỉ ghi rõ motor cho LS14, nên xác nhận với Inovance.`,`Motor ${md.m} is picked by the ${M.W} W rating and the drive pairing table. The catalog names the motor only for LS14, so confirm with Inovance.`));
+ if(r.ori==='v'&&!r.brk)W.unshift(LV('Trục đứng nên dùng motor có phanh.','Vertical axes should use a brake motor.'));
+ if(M.s==='GY')N.push(LV('GY: tải hướng kính cần thêm ray dẫn hướng ngoài.','GY: radial loads need an external guide.'));
+ if(M.push)N.push(LV('LY: tránh mô men xoắn lên cần. Mặc định FA, IS.','LY: avoid torque on the rod. Default FA, IS.'));
+ if(M.s==='LEB')N.push(LV(`LEB: hộp số ${M.L[x.i]}:1, xác nhận mã với Inovance.`,`LEB: ${M.L[x.i]}:1 reducer, confirm the code with Inovance.`));
+ if((M.s==='LB'||M.s==='LBC'||M.s==='LEB')&&r.pos==='S')N.push(LV('Trục đai không có motor thẳng trục, dùng gắn trái.','Belt axes have no inline motor, left mount used.'));
+ if(M.s==='LY'&&(r.pos==='L'||r.pos==='R'))N.push(LV('LY chỉ có motor thẳng trục hoặc gập xuống.','LY: inline or folded-down motor only.'));
+ if(r.sq==='0')N.push(LV('Không cảm biến: về gốc bằng va chạm.','No sensors: collision homing.'));
+ N.push(LV('Tính với tăng, giảm tốc 0.2 s.','Based on 0.2 s accel/decel.'));
+ if(!M.mot)N.push(LV(`Motor chọn theo công suất ${M.W} W, xác nhận với Inovance.`,`Motor picked by ${M.W} W rating, confirm with Inovance.`));
  return {M,i:x.i,T:x.T,vmax:x.vmax,F:x.F,mo:x.mo,code,md,warn:W,nt:N,others,ok,rej}}
 function acRejTop(rej,r){return rej.filter(x=>x.f!=='typ').slice(0,12).map(x=>({s:x.M.id,why:x.why}))}
 function acFix(r){const F=[],tryS=(set,t)=>{const y=Object.assign({},r,set);const p=acPick(y,1);if(p&&!p.err&&!F.some(z=>z.t===t))F.push({t,set,m:p.code})};
@@ -1995,18 +1994,18 @@ function aSuggest(r,p){const M=p.M;if(!M)return null;const kind=ASER[M.s][2];
   if(cur&&cur.W.length)add(ok.find(x=>!x.W.length),LV('Dư tải, dư tốc độ hơn','More load and speed margin'));
   add(ok.find(x=>x.M===M&&x.i!==p.i&&!cw(x)&&x.vmax>p.vmax),LV('Cùng model, chạy nhanh hơn','Same model, faster'))}
  return S}
-function aSugHtml(r,p){const S=aSuggest(r,p);if(S===null)return `<h4>${LV('Đề xuất mã tốt hơn','Better code suggestions')}</h4><p class="note">${LV('Nhập tải (hoặc lực đẩy) ở mục 2 để app so mã bạn chọn với các model khác.','Enter the load (or push force) in section 2 so the app can compare your code with other models.')}</p>`;
- if(!S.length)return `<h4>${LV('Đề xuất mã tốt hơn','Better code suggestions')}</h4><p class="note">${p.err?LV('Không có model cùng loại nào đạt tải, tốc độ này. Thử chuyển sang "Theo tải, hành trình".','No model of this type meets this load and speed. Try "By load & travel".'):LV('Mã bạn chọn đã hợp lý, không có model cùng loại nào nhỏ hơn hoặc dư hơn mà vẫn đạt.','Your code is already a good fit, no smaller or roomier model of this type does better.')}</p>`;
+function aSugHtml(r,p){const S=aSuggest(r,p);if(S===null)return `<h4>${LV('Đề xuất mã tốt hơn','Better code suggestions')}</h4><p class="note">${LV('Nhập tải hoặc lực đẩy ở mục 2 để xem đề xuất.','Enter a load or push force in section 2 to see suggestions.')}</p>`;
+ if(!S.length)return `<h4>${LV('Đề xuất mã tốt hơn','Better code suggestions')}</h4><p class="note">${p.err?LV('Không có model cùng loại nào đạt.','No model of this type fits.'):LV('Mã đang chọn đã hợp lý.','Your code is already a good fit.')}</p>`;
  return `<h4>${LV('Đề xuất mã tốt hơn','Better code suggestions')}</h4>${S.map(({x,t})=>{const o=x.M,ld=o.s==='LEB'?o.L[x.i]+':1':LV('bước ','lead ')+o.L[x.i]+' mm',cap=o.push?o.f[x.i]+' N':(r.ori==='v'?o.vt[x.i]:o.h[x.i])+' kg';
   return `<div class="valt"><div class="vbadge sm asug">${esc(t)}</div><b translate="no">${esc(aCode(o,x.i,x.T,r))}</b><br><small class="note">${o.W} W · ${ld} · ${x.vmax} mm/s · ${cap} · ±${o.rep} mm</small>${x.W.length?`<br><small style="color:var(--warn)">${esc(x.W[0])}</small>`:''}<br><button class="sm" data-sug="${esc(o.id)}|${x.i}|${x.T}">${LV('Dùng mã này','Use this code')}</button></div>`}).join('')}`}
-function acWhy(r,p){const M=p.M,i=p.i,L=[],kg=anum(r.kg);
- if(r.mode==='code')L.push(LV(`Bạn chọn trực tiếp ${M.s}${M.w} ${M.W} W, ${M.s==='LEB'?'tỉ số '+M.L[i]+':1':'bước vít '+M.L[i]+' mm'}. App kiểm tra model này với tải, tốc độ đã nhập.`,`You picked ${M.s}${M.w} ${M.W} W, ${M.s==='LEB'?'ratio '+M.L[i]+':1':'lead '+M.L[i]+' mm'} directly. The app checks it against the load and speed entered.`));else L.push(LV(`${M.s}${M.w} ${M.W} W, ${M.s==='LEB'?'tỉ số '+M.L[i]+':1':'bước vít '+M.L[i]+' mm'} là model nhỏ nhất đạt yêu cầu.`,`${M.s}${M.w} ${M.W} W, ${M.s==='LEB'?'ratio '+M.L[i]+':1':'lead '+M.L[i]+' mm'} is the smallest model that fits.`));
- if(!M.push&&kg)L.push(LV(`Tải ${r.ori==='v'?'đứng':'ngang'} tối đa ${r.ori==='v'?M.vt[i]:M.h[i]} kg đủ cho ${kg} kg.`,`Max ${r.ori==='v'?'vertical':'horizontal'} load ${r.ori==='v'?M.vt[i]:M.h[i]} kg covers ${kg} kg.`));
- if(M.push)L.push(LV(`Lực đẩy định mức ${M.f[i]} N đủ cho khoảng ${Math.round(p.F)} N.`,`Rated thrust ${M.f[i]} N covers about ${Math.round(p.F)} N.`));
- const sp=aSpeed(r);if(sp)L.push(LV(`Tốc độ tối đa ${p.vmax} mm/s ở hành trình ${p.T} mm đủ cho ${sp} mm/s.`,`Max ${p.vmax} mm/s at ${p.T} mm travel covers ${sp} mm/s.`));
- L.push(LV(`Hành trình đặt hàng ${p.T} mm (bước ${M.ts} mm).`,`Ordered travel ${p.T} mm (${M.ts} mm steps).`));
- if(r.rep!=='any')L.push(LV(`Độ lặp lại ±${M.rep} mm đạt yêu cầu.`,`Repeatability ±${M.rep} mm meets the requirement.`));
- if(p.mo)L.push(LV(`Mô men lệch tâm ước tính ${p.mo.toFixed(1)} N·m, cho phép ${Math.min(M.my,M.mp,M.mr)} N·m.`,`Estimated offset moment ${p.mo.toFixed(1)} N·m, allowed ${Math.min(M.my,M.mp,M.mr)} N·m.`));
+function acWhy(r,p){const M=p.M,i=p.i,L=[],kg=anum(r.kg),ld=M.s==='LEB'?M.L[i]+':1':LV('bước ','lead ')+M.L[i]+' mm';
+ L.push(r.mode==='code'?LV(`Chọn theo mã: ${M.s}${M.w} ${M.W} W, ${ld}.`,`By code: ${M.s}${M.w} ${M.W} W, ${ld}.`):LV(`Model nhỏ nhất đạt: ${M.s}${M.w} ${M.W} W, ${ld}.`,`Smallest fit: ${M.s}${M.w} ${M.W} W, ${ld}.`));
+ if(!M.push&&kg){const cap=r.ori==='v'?M.vt[i]:M.h[i];L.push(LV(`Tải ${kg}/${cap} kg.`,`Load ${kg}/${cap} kg.`))}
+ if(M.push)L.push(LV(`Lực ${Math.round(p.F)}/${M.f[i]} N.`,`Force ${Math.round(p.F)}/${M.f[i]} N.`));
+ const sp=aSpeed(r);if(sp)L.push(LV(`Tốc độ ${sp}/${p.vmax} mm/s.`,`Speed ${sp}/${p.vmax} mm/s.`));
+ L.push(LV(`Hành trình ${p.T} mm.`,`Stroke ${p.T} mm.`));
+ if(r.rep!=='any')L.push(LV(`Lặp lại ±${M.rep} mm.`,`Repeatability ±${M.rep} mm.`));
+ if(p.mo)L.push(LV(`Mô men ${p.mo.toFixed(1)}/${Math.min(M.my,M.mp,M.mr)} N·m.`,`Moment ${p.mo.toFixed(1)}/${Math.min(M.my,M.mp,M.mr)} N·m.`));
  return L}
 function acBom(L){const R=[],add=(t,m,c,q,d,src)=>{const k=t+'|'+m,f=R.find(x=>x.k===k);if(f){f.q+=q;if(!f.src.includes(src))f.src.push(src)}else R.push({k,t,m,c:c||'',q,d:d||'',src:[src]})};
  L.forEach((l,i)=>{const p=l.p;if(!p||p.err)return;const q=Math.max(1,+l.q||1),src=l.n.trim()||LV('Trục ','Axis ')+(i+1);
@@ -2059,7 +2058,7 @@ function openAct(fromTop,back){const c={L:acLoad(),k:0};if(!c.L.length)c.L.push(
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><button class="pri" id="axls">${LV('Xuất Excel','Export Excel')}</button><button id="aplc">${LV('Đưa các trục sang PLC + Servo','Send axes to PLC + Servo')}</button><button id="aclr">${LV('Xoá hết','Clear all')}</button><span class="note" id="amsg"></span></div>
    <div id="abom" style="margin-top:12px"></div>
-   <p class="note" style="margin-top:10px">${LV('Dữ liệu từ INOVANCE Electric Cylinder Catalog (03/2025): LS, LSC, GS, GY, LB, LBC, LEB và xi lanh LY40 đến LY75. Chưa có KS và LY80 trở lên. Tốc độ giảm theo hành trình là ước tính từ bảng của catalog.','Data from the INOVANCE Electric Cylinder Catalog (03/2025): LS, LSC, GS, GY, LB, LBC, LEB and LY40 to LY75 cylinders. KS and LY80+ are not included. Speed derating over travel is estimated from the catalog table.')}</p>`;
+   <p class="note" style="margin-top:10px">${LV('Nguồn: Inovance Electric Cylinder Catalog 03/2025. Chưa có KS, LY80 trở lên.','Source: Inovance Electric Cylinder Catalog 03/2025. KS, LY80+ not included.')}</p>`;
   const crit=b.querySelector('.vcrit'),used=l=>+l.kg>0||+l.push>0||l.n.trim()||l.mode==='code'&&l.mid;
   const fill=()=>{const l=c.L[c.k],cd=l.mode==='code';$('abLoad').hidden=cd;$('abCode').hidden=!cd;
    if(cd){const M=aClamp(l),o=(v,t)=>`<option value="${v}">${esc(t)}</option>`;
@@ -2074,9 +2073,9 @@ function openAct(fromTop,back){const c={L:acLoad(),k:0};if(!c.L.length)c.L.push(
   const mid=()=>{const l=c.L[c.k],p=l.p,el=$('amid'),w=$('awhy');
    if(!p){el.innerHTML=`<div class="vempty">${LV('Nhập tải (hoặc lực đẩy) và hành trình ở cột trái để bắt đầu.','Enter the load (or push force) and travel on the left to start.')}</div>`;w.innerHTML=`<h3>${LV('Vì sao chọn','Why this choice')}</h3><p class="note">${LV('App sẽ giải thích lý do chọn trục và so sánh phương án khác ở đây.','The app explains the choice and compares alternatives here.')}</p>`;return}
    if(p.err&&l.mode==='code'&&p.M){el.innerHTML=`<div class="vcard bad"><div class="vbadge">${LV('Model chưa đạt','Model does not fit')}</div><div class="vmodel" translate="no">${esc(p.code)}</div>${aSegHtml(p.M,p.i,p.T,l)}
-     <h4>${LV('Lý do','Reason')}</h4><ul class="vlist verrl">${p.E.map(x=>`<li>${esc(x.m)}</li>`).join('')}</ul><p class="note">${LV('Đổi cỡ, bước vít, hành trình ở cột trái, hoặc chuyển sang "Theo tải, hành trình" để app tự tìm model.','Change size, lead or stroke on the left, or switch to "By load & travel" to let the app search.')}</p></div>`;
-    w.innerHTML=`<h3>${LV('Kiểm tra model','Model check')}</h3><p class="note">${LV('App đối chiếu model bạn chọn với tải, tốc độ, lực đẩy đã nhập theo bảng catalog.','The app checks your model against the load, speed and force entered, using the catalog tables.')}</p>${aSugHtml(l,p)}`;return}
-   if(p.err){el.innerHTML=`<div class="vcard bad"><div class="vbadge">${LV('Không có trục phù hợp','No match')}</div><div class="vnomatch"><b>${esc(p.err)}</b><span>${LV('Sửa các mục tô đỏ ở cột trái hoặc chọn một cách khắc phục bên dưới.','Fix the items marked in red on the left or pick a fix below.')}</span></div>
+     <h4>${LV('Lý do','Reason')}</h4><ul class="vlist verrl">${p.E.map(x=>`<li>${esc(x.m)}</li>`).join('')}</ul><p class="note">${LV('Đổi model ở cột trái hoặc dùng mã đề xuất bên phải.','Change the model on the left or use a suggestion on the right.')}</p></div>`;
+    w.innerHTML=`<h3>${LV('Kiểm tra model','Model check')}</h3><p class="note">${LV('So model với tải, tốc độ đã nhập.','Model checked against the load and speed entered.')}</p>${aSugHtml(l,p)}`;return}
+   if(p.err){el.innerHTML=`<div class="vcard bad"><div class="vbadge">${LV('Không có trục phù hợp','No match')}</div><div class="vnomatch"><b>${esc(p.err)}</b><span>${LV('Sửa mục tô đỏ hoặc chọn cách khắc phục.','Fix the red items or pick a fix.')}</span></div>
      <h4>${LV('Tiêu chí cần sửa','Criteria to fix')}</h4><ul class="vlist verrl">${p.E.map(x=>`<li>${esc(x.m)}</li>`).join('')}</ul>
      ${p.fix.length?`<h4>${LV('Cách khắc phục','How to fix')}</h4><div class="vfix">${p.fix.map((x,i)=>`<button class="sm" data-fix="${i}"><b>${esc(x.t)}</b><small>${LV('sẽ chọn được','gives')} <span translate="no">${esc(x.m)}</span></small></button>`).join('')}</div>`:''}</div>`;
     w.innerHTML=`<h3>${LV('Vì sao không chọn được','Why nothing fits')}</h3>${p.rej.length?`<ul class="vlist">${p.rej.map(x=>`<li><b translate="no">${esc(x.s)}</b>: ${esc(x.why)}</li>`).join('')}</ul>`:''}`;return}
@@ -2087,7 +2086,7 @@ function openAct(fromTop,back){const c={L:acLoad(),k:0};if(!c.L.length)c.L.push(
    const ser=[[LV('Drive','Drive'),p.md.ok?drvName(p.md.d,false):p.md.d],[LV('Motor','Motor'),p.md.ok?motorCode(p.md.s,p.md.m,!!l.brk):p.md.m]];
    el.innerHTML=`<div class="vcard"><div class="vhead"><div><div class="vbadge">${esc(M.s)} · ${esc(aL(ASER[M.s]))}</div><div class="vmodel" translate="no">${esc(p.code)}</div>
     <div class="vcode"><span style="color:var(--warn)">${LV('Mã ghép theo quy tắc đặt mã của catalog','Code built from the catalog naming rule')}</span>${q>1?` · ${LV('SL','Qty')} ${q}`:''}</div></div>${pic(M.s)}</div>
-    <div class="asegw"><div class="note" style="font-size:12px;margin-bottom:4px">${LV('Ý nghĩa từng đoạn mã, bấm vào một đoạn để chỉnh:','What each part of the code means, click one to change it:')}</div>${aSegHtml(M,i,p.T,l)}</div>
+    <div class="asegw"><div class="note" style="font-size:12px;margin-bottom:4px">${LV('Bấm vào từng đoạn mã để chỉnh:','Click a part of the code to change it:')}</div>${aSegHtml(M,i,p.T,l)}</div>
     ${p.warn.map(t=>`<div class="vwarn">${esc(t)}</div>`).join('')}
     <dl class="vspec">${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
     <h4>${LV('Servo đi kèm','Matching servo')} (${p.md.s})</h4><dl class="vspec">${ser.map(([k,v])=>`<div><dt>${k}</dt><dd translate="no">${esc(v)}</dd></div>`).join('')}</dl>
@@ -2262,7 +2261,6 @@ const VSEL={
    if(r.brk!=='none'){if(x.bk==='in'||x.bk==='opt')acc.push(vacc('Điện trở hãm',`≥ ${x.ohm} Ω, ${x.rw}`,'','Bộ hãm tích hợp. Tài liệu chưa nêu model điện trở.'));
     else if(x.bk){acc.push(vacc('Bộ hãm',x.bk,'',''));acc.push(vacc('Điện trở hãm',`≥ ${x.ohm} Ω, ${x.rw}`,'',''))}
     else nt.push('Tài liệu chưa có dữ liệu hãm cho công suất này.')}
-   nt.push('Bản 3 pha 220 V chưa có mã đặt hàng trong tài liệu.');
    return {m:`MD520-2T${x.k}${B?'B':''}${r.sto?'S':''}-INT`,c:'',kw:hd?x.hk:x.lk,A:hd?x.ha:x.la,fr:'',acc,nt}}
   return {why:'MD520 có nguồn 1 pha 220 V, 3 pha 220 V và 3 pha 380 V.'}},
  MD880(r){if(r.sup!=='3x690')return {why:'MD880 dùng nguồn 3 pha 690 V.'};
@@ -2425,7 +2423,7 @@ function vfdWhy(l,p){const R=[],hd=l.d==='hd',acc=t=>p.acc.find(a=>a.t===t),en=L
  if(l.brk!=='none'){const r=acc('Điện trở hãm'),u=acc('Bộ hãm');R.push(LV(`Hãm ${VBRK[l.brk].toLowerCase()}: ${u?'dùng bộ hãm '+u.m:'bộ hãm có sẵn'}${r?', điện trở '+r.m:''}.`,`Braking (${tr(VBRK[l.brk]).toLowerCase()}): ${u?'braking unit '+u.m:'built-in braking unit'}${r?', resistor '+r.m:''}.`))}
  if(l.acl){const k=acc('Cuộn kháng đầu vào');R.push(k?LV(`Cuộn kháng đầu vào ${k.m}.`,`Input reactor ${k.m}.`):LV('Chưa có mã cuộn kháng đầu vào trong tài liệu.','The documents have no input reactor code.'))}
  return R}
-function vfdDiff(p,o){const d=[];if(o.c&&!p.c)d.push(['+',LV('Có mã đặt hàng 8 số','Has an 8-digit order code')]);if(!o.c&&p.c)d.push(['-',LV('Chưa có mã trong tài liệu','No order code in the documents')]);
+function vfdDiff(p,o){const d=[];if(o.c&&!p.c)d.push(['+',LV('Có mã đặt hàng 8 số','Has an 8-digit order code')]);
  if(o.kw!==p.kw)d.push(['=',LV(`Cỡ ${o.kw} kW, dòng ra ${o.A} A`,`Size ${o.kw} kW, output ${o.A} A`)]);
  const nm=a=>a.map(x=>x.t).filter(t=>/^(Card|Adapter|Module encoder|Bộ hãm)/.test(t)),pa=nm(p.acc),oa=nm(o.acc),more=oa.filter(t=>!pa.includes(t)),less=pa.filter(t=>!oa.includes(t));
  if(more.length)d.push(['-',LV('Cần thêm: ','Also needs: ')+more.map(tr).join(', ').toLowerCase()]);if(less.length)d.push(['+',LV('Không cần: ','Does not need: ')+less.map(tr).join(', ').toLowerCase()]);
@@ -2491,7 +2489,7 @@ function openVfd(fromTop,back){const c={L:vfdLoad(),k:0};if(!c.L.length)c.L.push
     ['Điều khiển động cơ',pg?'Vector vòng kín (có encoder)':S.loop?'V/F, vector vòng hở (có thể vòng kín)':'V/F, vector vòng hở'],['STO',S.sto==='std'?'Có (SIL3)':S.sto==='S'?(l.sto?'Có (bản S)':'Không'):S.sto==='opt'?(l.sto?'Tuỳ chọn, đã yêu cầu':'Tuỳ chọn'):'Không'],
     ['Giao tiếp',VCTL[p.ctl]],['Hãm',l.brk==='none'?'Không dùng':VBRK[l.brk]]].concat(l.mt==='pm'?[['Loại động cơ',LV('Đồng bộ nam châm (PM)','PM synchronous')]]:[]).concat(vConn(l)?[['Đấu động cơ',(vConn(l)==='D'?'Δ ':'Y ')+vMV(l)[vMatch(l)]+' V']]:[]).concat(p.fr?[['Khung máy',p.fr]]:[]);
    el.innerHTML=`<div class="vcard"><div class="vhead"><div><div class="vbadge">${p.s} · ${esc(S.t)}</div><div class="vmodel">${esc(p.m)}</div>
-    <div class="vcode">${p.c?`Mã đặt hàng <b>${esc(p.c)}</b>`:'<span style="color:var(--warn)">Chưa có mã đặt hàng trong tài liệu</span>'}${q>1?` · SL ${q}`:''}</div></div>${vpic(p)}</div>
+    ${p.c||q>1?`<div class="vcode">${p.c?`Mã đặt hàng <b>${esc(p.c)}</b>`:''}${p.c&&q>1?' · ':''}${q>1?`SL ${q}`:''}</div>`:''}</div>${vpic(p)}</div>
     ${p.warn.map(t=>`<div class="vwarn">${esc(t)}</div>`).join('')}
     <dl class="vspec">${spec.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${p.mot&&p.mot.length?`<h4>${LV('Đấu nối và cài đặt động cơ','Motor wiring and setup')}</h4><ul class="vlist">${p.mot.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<h4>Phụ kiện đi kèm</h4>${accTbl(p.acc)}
@@ -2500,7 +2498,7 @@ function openVfd(fromTop,back){const c={L:vfdLoad(),k:0};if(!c.L.length)c.L.push
    w.innerHTML=`<h3>${LV('Vì sao chọn ','Why ')}${esc(p.m)}</h3><ul class="vlist ok">${vfdWhy(l,p).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
     ${rej.length?`<h4>Dòng xếp trước nhưng không hợp</h4><ul class="vlist">${rej.map(x=>`<li><b>${x.s}</b>: ${esc(x.why)}</li>`).join('')}</ul>`:''}
     <h4>${p.others.length?'Phương án khác phù hợp':'Phương án khác'}</h4>
-    ${p.others.length?p.others.map(o=>`<div class="valt">${vpic(o,1)}<div class="vbadge sm">${o.s} · ${esc(VSER[o.s].t)}</div><b>${esc(o.m)}</b><br><small class="note">${o.kw} kW · ${o.A} A · ${o.c?esc(o.c):'chưa có mã'} · ${esc(VCTL[o.ctl])}</small>
+    ${p.others.length?p.others.map(o=>`<div class="valt">${vpic(o,1)}<div class="vbadge sm">${o.s} · ${esc(VSER[o.s].t)}</div><b>${esc(o.m)}</b><br><small class="note">${o.kw} kW · ${o.A} A · ${o.c?esc(o.c)+' · ':''}${esc(VCTL[o.ctl])}</small>
      <ul class="vlist">${VSER[o.s].hl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="vdiff"><small class="note">${LV('So với đề xuất:','Compared with the suggestion:')}</small>${vfdDiff(p,o).map(([g,t])=>`<span class="${g==='+'?'pos':g==='-'?'neg':''}">${g==='+'?'＋':g==='-'?'－':'•'} ${esc(t)}</span>`).join('')}</div><button class="sm" data-use="${o.s}">Dùng phương án này</button></div>`).join('')
      :'<p class="note">Không có dòng nào khác đáp ứng đủ tiêu chí này.</p>'}
     ${p.fixed?`<button class="sm" data-use="auto" style="margin-top:8px">Trở về Tự chọn</button>`:''}`};
