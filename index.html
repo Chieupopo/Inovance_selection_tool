@@ -200,7 +200,7 @@ button.pri.dangerbtn{background:var(--err);border-color:var(--err)}
 .verrl li{color:var(--err)}.verrl li b{color:inherit}.vfix{display:flex;flex-direction:column;gap:6px}.vfix button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:8px 10px}.vfix small{font-weight:400;color:var(--muted,#64748b)}
 .vchip.wn i{background:#d97706}.verrt{color:var(--err)}.vwnt{color:#b45309}
 .vhead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.vhead>div{min-width:0}.vpic{margin:0;flex:none;text-align:center;max-width:150px}.vpic img{display:block;margin:0 auto;max-height:150px;max-width:150px;object-fit:contain}.vpic figcaption{font-size:10px;color:#64748b;margin-top:2px;line-height:1.2}
-.vpic.sm{float:right;max-width:64px;margin:0 0 4px 8px}.vpic.sm img{max-height:64px;max-width:64px}.vpic.sm figcaption{display:none}.valt::after{content:"";display:block;clear:both}
+.vpic.sm{float:right;max-width:64px;margin:0 0 4px 8px}.vpic.sm img{max-height:64px;max-width:64px}.vpic.sm figcaption{display:none}.vpic.ctl{max-width:210px}.vpic.ctl img{max-width:210px;max-height:120px}@media(max-width:520px){.vpic.ctl{max-width:140px}.vpic.ctl img{max-width:140px;max-height:90px}}.valt::after{content:"";display:block;clear:both}
 @media(max-width:520px){.vpic{max-width:90px}.vpic img{max-height:100px;max-width:90px}}
 .vmot{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.vmot summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--bar);padding:4px 0}.vmot[open] summary{margin-bottom:6px}
 .vwarn{margin-top:8px;background:var(--warnbg);color:var(--warn);font-weight:600;padding:6px 10px;border-radius:6px;font-size:13px}
@@ -1715,7 +1715,7 @@ const RMNT={f:['Sàn','Floor'],c:['Trần','Ceiling'],w:['Tường','Wall']};
 const RSUP={'1x220':['1 pha 220 VAC','1-phase 220 VAC'],'3x380':['3 pha 380 VAC','3-phase 380 VAC'],'48dc':['48 VDC (ắc quy, AGV)','48 VDC (battery, AGV)']};
 const RPER={vis:['Camera, bộ xử lý ảnh','Camera, vision controller'],eg:['Tay gắp điện','Electric gripper'],ag:['Tay gắp khí nén','Pneumatic gripper'],conv:['Bám băng tải (encoder)','Conveyor tracking (encoder)'],saf:['Thiết bị an toàn (rèm, cửa)','Safety devices (curtain, door)'],weld:['Máy hàn','Welding machine']};
 const rL=o=>LV(o[0],o[1]);
-const rimg=(k,cap,sm)=>k&&RIMG[k]?`<figure class="vpic${sm?' sm':''}"><img src="${RIMG[k]}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`:'';
+const rimg=(k,cap,sm)=>k&&RIMG[k]?`<figure class="vpic${sm===1?' sm':sm?' '+sm:''}"><img src="${RIMG[k]}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`:'';
 const RACC={
  pn:['Card PROFINET slave','PROFINET slave card','IRCB501-2PN-BD','01650028'],
  enc:['Card encoder (2 kênh vi sai)','Encoder card (2 differential channels)','IRCB501-2ENID-BD','01650025'],
@@ -1920,7 +1920,7 @@ function openRobot(fromTop,back){const c={L:rbLoad(),k:0};if(!c.L.length)c.L.pus
     ${p.warn.map(t=>`<div class="vwarn">${esc(t)}</div>`).join('')}
     <dl class="vspec">${spec.filter(x=>x[1]!=null).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
     <h4>${LV('Bộ điều khiển','Controller')}</h4>
-    <div class="vhead"><div><div class="vmodel sm" translate="no">${esc(p.ctl)}</div><div class="vcode">${K.g?esc(rL(RCG[K.g])):K.dc?LV('Bộ điều khiển cobot bản 48 VDC','Cobot controller, 48 VDC version'):LV('Bộ điều khiển cobot','Cobot controller')}</div></div>${rimg(K.img,LV('Ảnh minh hoạ ','Illustration: ')+p.ctl.replace(/-.*$/,''),1)}</div>
+    <div class="vhead"><div><div class="vmodel sm" translate="no">${esc(p.ctl)}</div><div class="vcode">${K.g?esc(rL(RCG[K.g])):K.dc?LV('Bộ điều khiển cobot bản 48 VDC','Cobot controller, 48 VDC version'):LV('Bộ điều khiển cobot','Cobot controller')}</div></div>${rimg(K.img,LV('Ảnh minh hoạ ','Illustration: ')+p.ctl.replace(/-.*$/,''),'ctl')}</div>
     <dl class="vspec">${cs.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>
     <h4>${LV('Phụ kiện đi kèm','Accessories')}</h4>${accTbl(p.acc.A)}
     ${p.nt.length?`<h4>${LV('Kết nối và ghi chú','Connections and notes')}</h4><ul class="vlist">${p.nt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`;
