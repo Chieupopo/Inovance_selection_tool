@@ -358,6 +358,7 @@ thead th{background:var(--thd)}
 .vcrit .aflash{outline:3px solid var(--thd);outline-offset:2px;border-radius:6px;transition:outline-color .3s}
 .valt .asug{display:table;margin-bottom:4px}.asug{background:color-mix(in srgb,#16a34a 16%,transparent);color:light-dark(#15803d,#86efac)}
 #visOv{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column}#visOv[hidden]{display:none}#visOv .visbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:3px solid #F86709}#visOv .visbar b{flex:1;color:#F86709}#visOv .visbar button{border-color:#F86709;color:#F86709;background:#fff}#visOv .visbar button:hover{background:#fff1e6}#visOv iframe{flex:1;border:0;width:100%;background:#fff}
+button[data-use]{border:1px solid #86efac;color:#111;font-weight:600;animation:useBlink 1.2s ease-in-out infinite}button[data-use]:hover{animation:none;background:#bbf7d0;color:#111}@keyframes useBlink{0%,100%{background:#fff}50%{background:#bbf7d0}}@media (prefers-reduced-motion:reduce){button[data-use]{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
